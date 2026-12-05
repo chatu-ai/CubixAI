@@ -1,0 +1,32 @@
+name: PR Check
+
+# 每个合并到 main 的 PR 都跑一遍测试和构建（不部署、不读取任何密钥）。
+# 构建时没有 CLOUDBASE_ENV_ID，会跳过拉取后台内容，用内置内容构建。
+on:
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm test
+
+      - run: npm run build
