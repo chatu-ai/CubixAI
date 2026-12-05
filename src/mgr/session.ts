@@ -1,5 +1,5 @@
 import { computed, reactive } from 'vue'
-import { api, isSignedIn } from './cloudbase'
+import { api, currentEmail } from './api'
 import type { Role } from './types'
 
 export const session = reactive<{ loaded: boolean; signedIn: boolean; email: string; role: Role | null }>({
@@ -15,8 +15,7 @@ export const isAdmin = computed(() => session.role === 'admin')
 
 /** 刷新登录状态和角色 */
 export async function loadSession(): Promise<void> {
-  // 同一浏览器在资料中心可能是匿名登录，后台只认邮箱登录
-  const me = (await isSignedIn()) ? await api<{ email: string; role: Role | null }>('me') : null
+  const me = (await currentEmail()) ? await api<{ email: string; role: Role | null }>('me') : null
   session.signedIn = Boolean(me?.email)
   if (me?.email) {
     session.email = me.email

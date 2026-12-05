@@ -1,0 +1,35 @@
+# systemd 服务：软积木资料中心与网站后台（setup.sh 会安装到 /etc/systemd/system/）
+[Unit]
+Description=CubixAI resource center and site admin
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cubixai
+Group=cubixai
+WorkingDirectory=/opt/cubixai-cms/current
+Environment=NODE_ENV=production
+Environment=CMS_DATA_DIR=/var/lib/cubixai-cms
+EnvironmentFile=/etc/cubixai-cms.env
+ExecStart=/usr/bin/env node --disable-warning=ExperimentalWarning /opt/cubixai-cms/current/index.js
+Restart=always
+RestartSec=3
+# 加水印时处理大 PDF 需要内存；轻量服务器内存小时可调低
+MemoryMax=1G
+
+# 安全加固：只能写数据目录
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/cubixai-cms
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

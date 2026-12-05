@@ -74,8 +74,10 @@ const moreNavItems = computed(() => [
   { label: t('header.aiInsight'), path: '/ai-insight' },
   { label: t('header.aboutUs'), path: '/contact' },
   { label: t('header.paidInsights'), path: '/paid-insights' },
-  { label: t('header.resources'), path: '/resources' },
 ])
+
+// 资料中心是独立网站（自建服务器，见 server/README.md），构建时配置 VITE_RESOURCES_URL 后导航才显示
+const RESOURCES_URL = import.meta.env.VITE_RESOURCES_URL || ''
 
 const mobileProductItems = computed(() => [
   { label: 'ChatU', path: '/products/chatu' },
@@ -292,6 +294,13 @@ onUnmounted(() => {
           >
             {{ item.label }}
           </RouterLink>
+          <a
+            v-if="RESOURCES_URL"
+            :href="RESOURCES_URL"
+            class="px-3 py-2 text-sm font-medium transition-colors rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-surface-muted"
+          >
+            {{ t('header.resources') }}
+          </a>
         </nav>
 
         <!-- Right controls -->
@@ -387,6 +396,13 @@ onUnmounted(() => {
       >
         {{ item.label }}
       </RouterLink>
+      <a
+        v-if="RESOURCES_URL"
+        :href="RESOURCES_URL"
+        class="block px-3 py-2 text-sm font-medium rounded-lg text-ink-secondary hover:text-ink-primary hover:bg-surface-muted"
+      >
+        {{ t('header.resources') }}
+      </a>
       <template v-if="SHOW_GLOBAL_LANG_SWITCHER">
         <div class="border-t border-line/50 my-2" />
         <div class="px-3 py-2 text-xs font-semibold text-ink-tertiary uppercase tracking-wide">

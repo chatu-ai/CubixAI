@@ -1,7 +1,7 @@
 name: PR Check
 
 # 每个合并到 main 的 PR 都跑一遍测试和构建（不部署、不读取任何密钥）。
-# 构建时没有 CLOUDBASE_ENV_ID，会跳过拉取后台内容，用内置内容构建。
+# 构建时不连资料中心服务，用内置内容构建；资料中心与后台网站也构建一遍。
 on:
   pull_request:
     branches: [main, master]
@@ -30,3 +30,5 @@ jobs:
       - run: npm test
 
       - run: npm run build
+
+      - run: npm run build:cms

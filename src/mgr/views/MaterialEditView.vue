@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import ImageField from '../components/ImageField.vue'
-import { api, uploadMaterialFile } from '../cloudbase'
+import { api, uploadMaterialFile } from '../api'
 import { toast, toastError } from '../notice'
 import { canEdit } from '../session'
 import { VISIBILITY_LABEL, formatSize, formatTime, type AccessRecord, type Folder, type Material } from '../types'

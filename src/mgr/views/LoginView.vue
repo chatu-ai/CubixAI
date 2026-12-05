@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { isConfigured, sendLoginCode, verifyLoginCode } from '../cloudbase'
+import { sendLoginCode, verifyLoginCode } from '../api'
 import { toastError } from '../notice'
 import { loadSession, session } from '../session'
 
@@ -60,12 +60,7 @@ async function verify() {
     <h1 class="text-2xl font-semibold text-center">软积木网站后台</h1>
     <p class="mt-2 text-sm text-ink-secondary text-center">用邮箱验证码登录</p>
 
-    <div v-if="!isConfigured" class="admin-card mt-8 p-6 text-sm text-ink-secondary leading-relaxed">
-      后台尚未连接 CloudBase：构建时需要配置 <code>VITE_CLOUDBASE_ENV</code> 等环境变量，详见仓库里的
-      <code>cloudbase/README.md</code>。
-    </div>
-
-    <form v-else-if="step === 'email'" class="admin-card mt-8 p-6 space-y-4" @submit.prevent="send">
+    <form v-if="step === 'email'" class="admin-card mt-8 p-6 space-y-4" @submit.prevent="send">
       <div>
         <label class="admin-label" for="email">邮箱</label>
         <input id="email" v-model="email" type="email" autocomplete="email" class="admin-input" placeholder="name@company.com" required />

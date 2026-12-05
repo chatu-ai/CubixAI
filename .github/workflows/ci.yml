@@ -20,16 +20,12 @@ jobs:
 
       - run: npm test
 
-      # 构建前从 CloudBase 拉取后台发布的文章和案例（scripts/fetch-cms-content.mjs），并把后台（/mgr）连到 CloudBase。
-      # 没配 CLOUDBASE_ENV_ID 时跳过拉取，网站用内置内容。
+      # 构建前从资料中心服务（自建服务器）拉取后台发布的文章和案例（scripts/fetch-cms-content.mjs）。
+      # 没配 CMS_SITE_URL 时跳过拉取，网站用内置内容，导航里也不显示「资料中心」。
       - run: npm run build
         env:
-          CLOUDBASE_ENV_ID: ${{ secrets.CLOUDBASE_ENV_ID }}
-          TCB_SECRET_ID: ${{ secrets.TCB_SECRET_ID || secrets.TENCENT_SECRET_ID }}
-          TCB_SECRET_KEY: ${{ secrets.TCB_SECRET_KEY || secrets.TENCENT_SECRET_KEY }}
-          VITE_CLOUDBASE_ENV: ${{ secrets.CLOUDBASE_ENV_ID }}
-          VITE_CLOUDBASE_REGION: ${{ vars.CLOUDBASE_REGION }}
-          VITE_CLOUDBASE_ACCESS_KEY: ${{ vars.CLOUDBASE_ACCESS_KEY }}
+          CMS_API_URL: ${{ vars.CMS_SITE_URL }}
+          VITE_RESOURCES_URL: ${{ vars.CMS_SITE_URL }}
 
       # 安装腾讯云 COSCMD
       - name: Install coscmd

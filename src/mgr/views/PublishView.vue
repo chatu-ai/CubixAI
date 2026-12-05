@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { api } from '../cloudbase'
+import { api } from '../api'
 import { toast, toastError } from '../notice'
 import { canEdit, isAdmin } from '../session'
 import { formatTime, type AuditEntry, type Build } from '../types'

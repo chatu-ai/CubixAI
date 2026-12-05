@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { signOut } from '../cloudbase'
+import { signOut } from '../api'
 import { session } from '../session'
 
 const router = useRouter()

@@ -255,41 +255,6 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
-    path: '/resources',
-    name: 'Resources',
-    component: () => import('../views/ResourcesView.vue'),
-    meta: {
-      title: '资料中心 | 软积木 CubixAI 企业 AI 方案与白皮书',
-      titles: {
-        en: 'Resources | CubixAI',
-        ja: '資料センター | CubixAI',
-        ko: '자료실 | CubixAI',
-      },
-      description: '软积木资料中心，提供企业 AI 落地方案、ChatU 产品白皮书与行业资料，登录后可在线查看，审核通过后可申请下载。',
-      schema: {
-        '@type': 'CollectionPage',
-        name: '资料中心',
-        description: '软积木资料中心，提供企业 AI 落地方案、产品白皮书与行业资料。',
-        url: `${SITE_ORIGIN}/resources`,
-      },
-    },
-  },
-  {
-    // 资料查看页按权限动态加载，不生成静态网页文件（见 src/seo/staticPages.ts）
-    path: '/resources/view/:materialId',
-    name: 'ResourceViewer',
-    component: () => import('../views/ResourceViewerView.vue'),
-    meta: {
-      title: '资料中心 | 软积木 CubixAI',
-      titles: {
-        en: 'Resources | CubixAI',
-        ja: '資料センター | CubixAI',
-        ko: '자료실 | CubixAI',
-      },
-      description: '软积木资料中心',
-    },
-  },
-  {
     path: '/solutions',
     name: 'Solutions',
     component: () => import('../views/SolutionsView.vue'),

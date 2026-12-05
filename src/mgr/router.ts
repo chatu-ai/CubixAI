@@ -1,8 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { isConfigured } from './cloudbase'
 import { isAdmin, loadSession, session } from './session'
 
-// 用 # 地址（/mgr/#/articles），COS 静态网站上刷新页面不会找不到文件
+// 用 # 地址（/mgr/#/articles），后台各页面共用一个 index.html
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
@@ -24,12 +23,11 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
-  if (!isConfigured) return to.name === 'login' ? true : { name: 'login' }
   if (!session.loaded) {
     try {
       await loadSession()
     } catch {
-      // 云函数暂时不可用时也能看到登录页和错误提示
+      // 服务暂时不可用时也能看到登录页和错误提示
       session.loaded = true
     }
   }

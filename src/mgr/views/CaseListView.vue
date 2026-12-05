@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { getImageUrl } from '@/utils/image'
-import { api } from '../cloudbase'
+import { api } from '../api'
 import { toastError } from '../notice'
 import { canEdit } from '../session'
 import { CASE_CATEGORY_LABEL, formatTime, type CaseRecord } from '../types'

@@ -161,7 +161,7 @@ describe('header navigation', () => {
   it('lists 有偿资讯 right after 关于我们 and links to the standalone page', async () => {
     const container = await mountHeader('/')
     const labels = [...container.querySelectorAll('nav > a, nav > div > button')].map((el) => text(el))
-    expect(labels).toEqual(['首页', '产品', '解决方案', '案例', '生态', 'AI洞察', '关于我们', '有偿资讯', '资料中心'])
+    expect(labels).toEqual(['首页', '产品', '解决方案', '案例', '生态', 'AI洞察', '关于我们', '有偿资讯'])
     expect(container.querySelector('nav a[href="/paid-insights"]')).not.toBeNull()
   })
 

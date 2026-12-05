@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
-import { api } from '../cloudbase'
+import { api } from '../api'
 import { toast, toastError } from '../notice'
 import { canEdit } from '../session'
 import { daysFromToday, formatTime, type DownloadRecord } from '../types'

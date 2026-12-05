@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { signOut } from './cloudbase'
+import { signOut } from './api'
 import { notice, toastError } from './notice'
 import { isAdmin, session } from './session'
 import { ROLE_LABEL } from './types'

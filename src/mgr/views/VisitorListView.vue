@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { api } from '../cloudbase'
+import { api } from '../api'
 import { toast, toastError } from '../notice'
 import { canEdit } from '../session'
 import { VISITOR_STATUS_LABEL, daysFromToday, formatTime, type AccessRecord, type Folder, type Visitor, type VisitorStatus } from '../types'

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { uploadImage } from '../cloudbase'
+import { uploadImage } from '../api'
 import { toastError } from '../notice'
 
 const model = defineModel<string>({ required: true })

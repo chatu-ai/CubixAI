@@ -34,3 +34,10 @@ marketing/banner-video/out/
 
 # 构建前从 CloudBase 拉取的后台内容（scripts/fetch-cms-content.mjs）
 src/data/generated/
+
+# 资料中心与后台（自建服务）
+dist-cms/
+server/data/
+server/seed/
+server/public/
+server/node_modules/

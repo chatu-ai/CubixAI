@@ -29,15 +29,6 @@ export default defineConfig({
       },
     }),
   ],
-  build: {
-    rollupOptions: {
-      // 官网（index.html）和后台（mgr/index.html → /mgr/）分别打包，官网不会加载后台代码
-      input: {
-        main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        mgr: fileURLToPath(new URL('./mgr/index.html', import.meta.url)),
-      },
-    },
-  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

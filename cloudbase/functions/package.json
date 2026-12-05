@@ -1,5 +1,0 @@
-{
-  "private": true,
-  "type": "commonjs",
-  "description": "云函数目录（各子目录分别部署）；这里只用来让 test-store.js 按 CommonJS 加载"
-}

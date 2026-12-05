@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { ARTICLE_CATEGORY_LABEL } from '@/data/cms'
-import { api } from '../cloudbase'
+import { api } from '../api'
 import { toastError } from '../notice'
 import { canEdit } from '../session'
 import { formatTime, type Article } from '../types'

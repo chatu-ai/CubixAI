@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { api } from '../cloudbase'
+import { api } from '../api'
 import { toast, toastError } from '../notice'
 import { session } from '../session'
 import { ROLE_HINT, ROLE_LABEL, formatTime, type AdminUser, type Role } from '../types'

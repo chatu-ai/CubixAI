@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { api } from '../cloudbase'
+import { api } from '../api'
 import { toast, toastError } from '../notice'
 import { canEdit } from '../session'
 import { VISIBILITY_HINT, VISIBILITY_LABEL, formatSize, formatTime, type Folder, type Material, type Visibility } from '../types'

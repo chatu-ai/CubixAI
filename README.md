@@ -64,7 +64,11 @@ uploads `dist/` to Tencent COS and refreshes the CDN. The workflow can also be
 started manually. Deployment requires the repository secrets referenced in
 [the workflow](.github/workflows/ci.yml).
 
-## Admin (CMS)
+## Resource center and admin (CMS)
 
-Articles (AI 洞察) and customer cases are managed at `/mgr/`, backed by Tencent CloudBase.
-Setup, roles and deployment are documented in [`cloudbase/README.md`](cloudbase/README.md).
+The resource center (watermarked PDF previews and downloads) and the site admin (`/mgr/`, for
+AI 洞察 articles, customer cases, materials and visitor review) are a separate site on a
+self-hosted server: a Node service in `server/` (SQLite and local files) plus the pages in
+`cms-site/`, deployed by [`deploy-cms.yml`](.github/workflows/deploy-cms.yml). The main site
+pulls published articles and cases from it at build time. Setup, roles and deployment are
+documented in [`server/README.md`](server/README.md).
