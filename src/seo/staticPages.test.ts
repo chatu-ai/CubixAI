@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import indexHtml from '../../index.html?raw'
 import router from '@/router'
 import { paidInsights } from '@/data/paidInsights'
+import { cmsArticles } from '@/data/cms'
 import { localeFromPath } from '@/i18n/paths'
 import { renderPage, staticPages } from './staticPages'
 
@@ -16,7 +17,13 @@ describe('staticPages', () => {
     const routePaths = router
       .getRoutes()
       .filter((r) => !r.redirect)
-      .flatMap((r) => (r.path.includes(':id') ? paidInsights.map((p) => r.path.replace(':id', p.id)) : [r.path]))
+      .flatMap((r) =>
+        r.path.includes(':id')
+          ? paidInsights.map((p) => r.path.replace(':id', p.id))
+          : r.path.includes(':slug')
+            ? cmsArticles.map((a) => r.path.replace(':slug', a.slug))
+            : [r.path],
+      )
     expect(pages.map((p) => p.path).sort()).toEqual([...new Set(routePaths)].sort())
     for (const path of ['/', '/products/chatu', '/en', '/ja/solutions', '/ko/cases', '/en/contact', '/ja/contact', '/ko/contact']) {
       expect(byPath.has(path), path).toBe(true)

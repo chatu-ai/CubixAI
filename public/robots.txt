@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /mgr/
 
 # Sitemap
 Sitemap: https://www.cubixai.com/sitemap.xml

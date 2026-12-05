@@ -9,6 +9,7 @@
  */
 import router, { SITE_ORIGIN, pageHead } from '@/router'
 import { paidInsights } from '@/data/paidInsights'
+import { cmsArticles } from '@/data/cms'
 import { HREFLANG, SUPPORTED_LOCALES, localeFromPath, localizePath, stripLocale } from '@/i18n/paths'
 import type { SupportedLocale } from '@/i18n'
 import zhCN from '@/i18n/locales/zh-CN'
@@ -45,17 +46,23 @@ export function staticPages(): StaticPage[] {
   const pages: StaticPage[] = []
   for (const route of router.getRoutes()) {
     if (route.redirect) continue
-    // 有偿资讯详情页 /paid-insight/:id 按已有的文章逐篇生成
-    const paths = route.path.includes(':id') ? paidInsights.map((p) => route.path.replace(':id', p.id)) : [route.path]
-    for (const path of paths) {
+    // 有偿资讯详情页 /paid-insight/:id、AI 洞察文章页 /ai-insight/:slug 按已有的文章逐篇生成
+    const entries: { path: string; title?: string; description?: string }[] = route.path.includes(':id')
+      ? paidInsights.map((p) => ({ path: route.path.replace(':id', p.id) }))
+      : route.path.includes(':slug')
+        ? cmsArticles.map((a) => ({
+            path: route.path.replace(':slug', a.slug),
+            title: `${a.title} | 软积木 CubixAI`,
+            description: a.summary || a.title,
+          }))
+        : [{ path: route.path }]
+    for (const { path, title, description } of entries) {
       if (path.includes(':')) continue
       const locale = localeFromPath(path)
-      pages.push({
-        path,
-        key: path.slice(1),
-        locale,
-        ...pageHead(route.meta, route.name, locale, TAGLINES[locale]),
-      })
+      const head = pageHead(route.meta, route.name, locale, TAGLINES[locale])
+      // 文章正文只有中文，各语言版本都用文章自己的标题和摘要
+      if (title) Object.assign(head, { title, ogTitle: title, description, ogDescription: description })
+      pages.push({ path, key: path.slice(1), locale, ...head })
     }
   }
   return pages.sort((a, b) => a.path.localeCompare(b.path))

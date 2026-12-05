@@ -31,3 +31,6 @@ __pycache__/
 .codegraph/
 # 横幅视频生成的中间文件和成品
 marketing/banner-video/out/
+
+# 构建前从 CloudBase 拉取的后台内容（scripts/fetch-cms-content.mjs）
+src/data/generated/

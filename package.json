@@ -5,21 +5,25 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "test": "node --test scripts/*.test.js && vitest run",
+    "test": "node --test scripts/*.test.js cloudbase/functions/*/*.test.js && vitest run",
     "test:unit": "vitest run",
     "images:previews": "node scripts/generate-cert-previews.js",
     "images:convert": "node scripts/convert-assets-to-webp.js",
     "icons:generate": "node scripts/generate-icons.js",
-    "build": "vue-tsc -b && vite build && node scripts/build-route-pages.mjs",
-    "preview": "vite preview"
+    "build": "node scripts/fetch-cms-content.mjs && vue-tsc -b && vite build && node scripts/build-route-pages.mjs",
+    "preview": "vite preview",
+    "cms:seed": "node scripts/seed-cms.mjs"
   },
   "dependencies": {
+    "@cloudbase/js-sdk": "^3.11.2",
     "@fontsource/inter": "^5.3.0",
     "@iconify-json/lucide": "^1.2.106",
     "@iconify-json/simple-icons": "^1.2.84",
     "@iconify/vue": "^5.0.1",
     "autoprefixer": "^10.5.0",
+    "dompurify": "^3.5.1",
     "gsap": "^3.15.0",
+    "marked": "^18.4.0",
     "postcss": "^8.5.14",
     "tailwindcss": "^3.4.19",
     "vue": "^3.5.32",
@@ -27,10 +31,12 @@
     "vue-router": "^4.6.4"
   },
   "devDependencies": {
+    "@cloudbase/node-sdk": "^3.18.8",
     "@types/node": "^24.12.2",
     "@vitejs/plugin-vue": "^6.0.6",
     "@vue/tsconfig": "^0.9.1",
     "happy-dom": "^21.0.4",
+    "jsdom": "^31.0.1",
     "sharp": "^0.34.0",
     "svgo": "^4.0.0",
     "typescript": "~6.0.2",

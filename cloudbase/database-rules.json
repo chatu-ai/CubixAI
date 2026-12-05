@@ -1,0 +1,5 @@
+{
+  "说明": "以下四个集合在 CloudBase 控制台 → 数据库 → 集合 → 权限设置 → 自定义安全规则 中逐个设置为这条规则：网页端一律不能直接读写，只能经由云函数 cms-admin（云函数使用管理员权限，不受此规则限制）。",
+  "collections": ["cms_articles", "cms_cases", "cms_admins", "cms_audit"],
+  "rule": { "read": false, "write": false }
+}

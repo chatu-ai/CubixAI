@@ -63,3 +63,8 @@ GitHub Actions runs tests and builds on pushes to `main` or `master`, then
 uploads `dist/` to Tencent COS and refreshes the CDN. The workflow can also be
 started manually. Deployment requires the repository secrets referenced in
 [the workflow](.github/workflows/ci.yml).
+
+## Admin (CMS)
+
+Articles (AI 洞察) and customer cases are managed at `/mgr/`, backed by Tencent CloudBase.
+Setup, roles and deployment are documented in [`cloudbase/README.md`](cloudbase/README.md).

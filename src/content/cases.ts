@@ -1003,8 +1003,10 @@ export const casesKo: Record<CaseId, CaseText> = {
   },
 }
 
-/** 各语言版案例列表：保留原始数据中的 id、图片、图标、分类等字段，只替换文字字段 */
-const withText = (texts: Record<CaseId, CaseText>): CaseItem[] => cases.map((c) => ({ ...c, ...texts[c.id as CaseId] }))
+/** 各语言版案例列表：保留原始数据中的 id、图片、图标、分类等字段，只替换文字字段（按案例编号对应） */
+// 后台新增、还没有译文的案例显示中文原文
+const withText = (texts: Record<CaseId, CaseText>): CaseItem[] =>
+  cases.map((c) => ({ ...c, ...(texts[c.id as CaseId] as CaseText | undefined) }))
 const localizedCases: Record<'en' | 'ja' | 'ko', CaseItem[]> = {
   en: withText(casesEn),
   ja: withText(casesJa),

@@ -1,0 +1,19 @@
+{
+  "version": "2.0",
+  "envId": "{{env.CLOUDBASE_ENV_ID}}",
+  "functionRoot": "./functions",
+  "functions": [
+    {
+      "name": "cms-admin",
+      "timeout": 20,
+      "runtime": "Nodejs18.15",
+      "memorySize": 256,
+      "installDependency": true,
+      "envVariables": {
+        "GITHUB_REPO": "chatu-ai/CubixAI",
+        "GITHUB_WORKFLOW": "ci.yml",
+        "GITHUB_REF": "main"
+      }
+    }
+  ]
+}
