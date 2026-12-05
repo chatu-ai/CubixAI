@@ -1,20 +1,20 @@
-# Nginx 站点配置示例：把 res.example.com 换成资料中心的域名。
-# 证书可用 certbot（certbot --nginx -d res.example.com）或在宝塔、腾讯云控制台申请后填路径。
+# Nginx 站点配置：资料中心 res.cubixai.com。
+# 证书可用 certbot（certbot --nginx -d res.cubixai.com）或在宝塔、腾讯云控制台申请后填路径。
 # 使用宝塔面板时：新建站点 → 反向代理到 http://127.0.0.1:8787，再把下面 location 里的几项设置加进去。
 
 server {
     listen 80;
-    server_name res.example.com;
+    server_name res.cubixai.com;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl;
     http2 on;
-    server_name res.example.com;
+    server_name res.cubixai.com;
 
-    ssl_certificate     /etc/letsencrypt/live/res.example.com/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/res.example.com/privkey.pem;
+    ssl_certificate     /etc/letsencrypt/live/res.cubixai.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/res.cubixai.com/privkey.pem;
 
     # 资料 PDF 最大 100MB
     client_max_body_size 110m;

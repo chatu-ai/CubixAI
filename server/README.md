@@ -2,8 +2,8 @@
 
 一个独立网站，部署在自己的轻量服务器上，和官网（腾讯云 COS）分开：
 
-- **资料中心** `https://<资料中心域名>/`：访客按目录权限查看方案资料（PPT 导出的 PDF），在线预览和下载的文件都带查看人水印。
-- **后台** `https://<资料中心域名>/mgr/`：内部人员用邮箱验证码登录，管理「AI 洞察」文章、客户案例、资料中心，审核访客和下载申请。
+- **资料中心** `https://res.cubixai.com/`：访客按目录权限查看方案资料（PPT 导出的 PDF），在线预览和下载的文件都带查看人水印。
+- **后台** `https://res.cubixai.com/mgr/`：内部人员用邮箱验证码登录，管理「AI 洞察」文章、客户案例、资料中心，审核访客和下载申请。
 
 ## 工作方式
 
@@ -68,7 +68,7 @@
 
 ### 1. 准备
 
-- 一个资料中心域名，如 `res.cubixai.com`，解析到服务器（235）。服务器在中国大陆时，该域名需要已备案（主域名已备案的话，子域名可直接用）。
+- 域名 `res.cubixai.com`：在域名解析里加一条 A 记录指向服务器（235）的公网 IP。服务器在中国大陆时需要已备案（`cubixai.com` 已备案的话，子域名可直接用）。
 - 服务器：带 systemd 的 Linux（Ubuntu、Debian、CentOS、OpenCloudOS 等），1 核 2G 以上，已装 Nginx（或宝塔面板）。腾讯云轻量服务器的防火墙放行 80、443 端口。
 - 一个发信邮箱（企业邮箱的 SMTP 账号和授权码），用来发登录验证码。
 
@@ -90,7 +90,7 @@ sudo bash /root/cms-deploy/setup.sh "$(cat cubixai-deploy.pub)"
 
 | 变量 | 说明 |
 |---|---|
-| `SITE_URL` | 资料中心网址，如 `https://res.cubixai.com` |
+| `SITE_URL` | `https://res.cubixai.com` |
 | `CMS_BOOTSTRAP_ADMINS` | 第一位管理员的邮箱，首次启动时加入后台人员 |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | 发信邮箱。没配时验证码发不出去 |
 | `NOTIFY_EMAILS` | 收「新访客登记」「新下载申请」通知的后台人员邮箱（可不填） |
@@ -98,7 +98,7 @@ sudo bash /root/cms-deploy/setup.sh "$(cat cubixai-deploy.pub)"
 
 ### 3. Nginx 和 HTTPS
 
-按 `deploy/nginx.conf.example` 配置站点（把域名换成你的），申请证书（`certbot --nginx -d res.cubixai.com`，或在宝塔/腾讯云控制台申请）。用宝塔面板的话：新建站点 → 反向代理到 `http://127.0.0.1:8787`，并把示例里的 `client_max_body_size 110m` 和 `/upload/` 那段加进配置。
+按 `deploy/nginx.conf.example` 配置站点（已按 `res.cubixai.com` 写好），申请证书（`certbot --nginx -d res.cubixai.com`，或在宝塔/腾讯云控制台申请）。用宝塔面板的话：新建站点 → 反向代理到 `http://127.0.0.1:8787`，并把示例里的 `client_max_body_size 110m` 和 `/upload/` 那段加进配置。
 
 ### 4. GitHub 仓库配置
 
@@ -110,7 +110,7 @@ sudo bash /root/cms-deploy/setup.sh "$(cat cubixai-deploy.pub)"
 | Secret | `CMS_SSH_KEY` | 私钥 `cubixai-deploy` 的完整内容 |
 | Secret | `CMS_SSH_KNOWN_HOSTS` | 在自己电脑上运行 `ssh-keyscan <服务器IP>` 的输出（核对指纹与服务器一致） |
 | Secret | `CMS_SSH_PORT` | SSH 端口，是 22 可不配 |
-| Variable | `CMS_SITE_URL` | 资料中心网址，如 `https://res.cubixai.com`。官网构建时从这里拉取文章和案例，导航里的「资料中心」也指向这里；不配则官网用内置内容、不显示该入口 |
+| Variable | `CMS_SITE_URL` | `https://res.cubixai.com`。官网构建时从这里拉取文章和案例，导航里的「资料中心」也指向这里；不配则官网用内置内容、不显示该入口 |
 
 配好后在 **Actions → Deploy Resource Center → Run workflow** 运行一次（以后每次推送到 main 自动部署）。打开 `https://res.cubixai.com/mgr/`，用管理员邮箱登录。首次启动会自动把网站内置的 10 个案例导入后台。
 

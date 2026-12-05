@@ -6,7 +6,7 @@
  *   cases     状态为「展示」的客户案例；后台还没有案例时为 null，网站沿用 src/data/cases.ts 里的内置案例
  *
  * 环境变量（GitHub Actions 里配置为 Variable）：
- *   CMS_API_URL   服务地址，如 https://res.example.com；会请求 <CMS_API_URL>/api/public/content
+ *   CMS_API_URL   服务地址，如 https://res.cubixai.com；会请求 <CMS_API_URL>/api/public/content
  * 没配 CMS_API_URL 时跳过（本地开发、服务还没上线时），网站用内置内容；配了但拉取失败则构建失败，避免把内容丢掉的网站发布出去。
  */
 import { mkdir, writeFile } from 'node:fs/promises'
