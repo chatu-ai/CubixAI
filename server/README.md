@@ -72,7 +72,17 @@
 - 服务器：带 systemd 的 Linux（Ubuntu、Debian、CentOS、OpenCloudOS 等），1 核 2G 以上，已装 Nginx（或宝塔面板）。腾讯云轻量服务器的防火墙放行 80、443 端口。
 - 一个发信邮箱（企业邮箱的 SMTP 账号和授权码），用来发登录验证码。
 
-### 2. 初始化服务器
+### 一键初始化（推荐）
+
+在服务器上（可用腾讯云控制台「登录」打开的网页终端）运行：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/chatu-ai/CubixAI/main/server/deploy/bootstrap.sh -o bootstrap.sh && sudo bash bootstrap.sh
+```
+
+它会完成下面第 2、3 步：安装运行环境、在服务器上生成部署密钥、询问管理员邮箱和发信邮箱、配置 Nginx 并申请 HTTPS 证书，最后打印要填到 GitHub 的 Secrets（第 4 步）。可以重复运行。
+
+### 2. 初始化服务器（手动方式）
 
 在自己电脑上生成部署专用的 SSH 密钥（不要设密码）：
 
