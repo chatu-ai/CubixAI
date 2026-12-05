@@ -13,11 +13,14 @@
 
 'use strict'
 
+const { MATERIAL_ACTIONS, MATERIAL_COLLECTIONS, createMaterialHandlers } = require('./materials')
+
 const COLLECTIONS = {
   articles: 'cms_articles',
   cases: 'cms_cases',
   admins: 'cms_admins',
   audit: 'cms_audit',
+  ...MATERIAL_COLLECTIONS,
 }
 
 const ROLES = ['viewer', 'editor', 'admin']
@@ -46,16 +49,6 @@ class CmsError extends Error {
 
 function normalizeEmail(email) {
   return String(email || '').trim().toLowerCase()
-}
-
-/** 从 CloudBase 用户信息里取邮箱（不同版本的字段名略有不同） */
-function extractEmail(userInfo) {
-  if (!userInfo || typeof userInfo !== 'object') return ''
-  const candidates = [userInfo.email, userInfo.emailAddress, userInfo.userInfo && userInfo.userInfo.email]
-  for (const c of candidates) {
-    if (typeof c === 'string' && EMAIL_RE.test(c.trim())) return normalizeEmail(c)
-  }
-  return ''
 }
 
 function hasRole(role, required) {
@@ -164,6 +157,7 @@ const ACTIONS = {
   saveAdmin: 'admin',
   deleteAdmin: 'admin',
   listAudit: 'admin',
+  ...MATERIAL_ACTIONS,
 }
 
 /**
@@ -171,6 +165,8 @@ const ACTIONS = {
  *   store        { list(coll), get(coll, id), find(coll, where), add(coll, doc), update(coll, id, patch), remove(coll, id) }
  *   getCaller()  => Promise<{ uid, email, isAnonymous }>
  *   uploadImage({ path, buffer, contentType }) => Promise<string>  返回可公开访问的 https 地址
+ *   files        { prepareUpload(path) => { url, headers, fileID }, url(fileID, seconds), remove(fileIDs) }  资料文件
+ *   notify(kind, payload)  可选：邮件通知访客（审核通过）
  *   dispatchBuild() => Promise<void>        触发 GitHub Actions 重新构建部署
  *   listBuilds()  => Promise<Array<{ status, conclusion, createdAt, url }>>
  *   now()         => Date
@@ -178,7 +174,7 @@ const ACTIONS = {
  */
 function createHandler(deps) {
   const now = () => (deps.now ? deps.now() : new Date())
-  const random = () => (deps.random ? deps.random() : Math.random().toString(36).slice(2, 10))
+  const random = () => (deps.random ? deps.random() : require('crypto').randomBytes(12).toString('hex'))
 
   async function resolveCaller() {
     const caller = await deps.getCaller()
@@ -341,6 +337,8 @@ function createHandler(deps) {
     },
   }
 
+  Object.assign(handlers, createMaterialHandlers({ deps, now, random, audit, CmsError, assertValid }))
+
   async function ensureAnotherAdmin(excludeId) {
     const admins = (await deps.store.list(COLLECTIONS.admins)).filter((a) => a.role === 'admin' && a._id !== excludeId)
     if (!admins.length) throw new CmsError('FORBIDDEN', '至少要保留一位管理员')
@@ -375,7 +373,6 @@ module.exports = {
   ROLES,
   ROLE_LABEL,
   createHandler,
-  extractEmail,
   hasRole,
   normalizeEmail,
   validateAdmin,

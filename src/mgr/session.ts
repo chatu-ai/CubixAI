@@ -15,9 +15,10 @@ export const isAdmin = computed(() => session.role === 'admin')
 
 /** 刷新登录状态和角色 */
 export async function loadSession(): Promise<void> {
-  session.signedIn = await isSignedIn()
-  if (session.signedIn) {
-    const me = await api<{ email: string; role: Role | null }>('me')
+  // 同一浏览器在资料中心可能是匿名登录，后台只认邮箱登录
+  const me = (await isSignedIn()) ? await api<{ email: string; role: Role | null }>('me') : null
+  session.signedIn = Boolean(me?.email)
+  if (me?.email) {
     session.email = me.email
     session.role = me.role
   } else {

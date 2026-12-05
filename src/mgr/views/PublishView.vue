@@ -20,6 +20,12 @@ const ACTION_LABEL: Record<string, string> = {
   publish: '发布网站',
   saveAdmin: '设置人员',
   deleteAdmin: '移除人员',
+  saveFolder: '保存资料目录',
+  deleteFolder: '删除资料目录',
+  saveMaterial: '保存资料',
+  deleteMaterial: '删除资料',
+  reviewVisitor: '审核访客',
+  reviewDownload: '审核下载申请',
 }
 
 function describe(b: Build) {

@@ -74,6 +74,7 @@ const moreNavItems = computed(() => [
   { label: t('header.aiInsight'), path: '/ai-insight' },
   { label: t('header.aboutUs'), path: '/contact' },
   { label: t('header.paidInsights'), path: '/paid-insights' },
+  { label: t('header.resources'), path: '/resources' },
 ])
 
 const mobileProductItems = computed(() => [

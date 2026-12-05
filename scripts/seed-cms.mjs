@@ -1,6 +1,6 @@
 /**
  * 初始化后台数据（开通 CloudBase 后运行一次；重复运行不会产生重复数据）：
- *   1. 建好后台用的数据库集合
+ *   1. 建好后台和资料中心用的数据库集合
  *   2. 把网站内置的客户案例（src/data/cases.ts）导入后台，已存在同编号的案例跳过
  *   3. 把 CMS_BOOTSTRAP_ADMINS 里的邮箱设为后台管理员，已存在的跳过
  *
@@ -62,7 +62,10 @@ if (!env || !secretId || !secretKey) {
 const { default: tcb } = await import('@cloudbase/node-sdk')
 const db = tcb.init({ env, secretId, secretKey }).database()
 
-for (const name of ['cms_articles', 'cms_cases', 'cms_admins', 'cms_audit']) {
+for (const name of [
+  'cms_articles', 'cms_cases', 'cms_admins', 'cms_audit',
+  'cms_folders', 'cms_materials', 'cms_uploads', 'cms_visitors', 'cms_downloads', 'cms_access_log', 'cms_derived',
+]) {
   try {
     await db.createCollection(name)
     console.log(`[seed] 已创建集合 ${name}`)

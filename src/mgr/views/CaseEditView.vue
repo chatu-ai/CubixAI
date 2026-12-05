@@ -8,6 +8,13 @@ import { api } from '../cloudbase'
 import { toast, toastError } from '../notice'
 import { canEdit } from '../session'
 import { CASE_CATEGORY_LABEL, formatTime, type CaseRecord } from '../types'
+import iconSubset from '@/icons/iconify-subset.json'
+
+// 官网只打包了源码里用到的图标（npm run icons:generate），后台只能从这些图标里选，否则官网显示不出来
+const BUNDLED_ICONS = (iconSubset as { prefix: string; icons: Record<string, unknown> }[])
+  .filter((c) => c.prefix === 'lucide')
+  .flatMap((c) => Object.keys(c.icons).map((n) => `lucide:${n}`))
+  .sort()
 
 const route = useRoute()
 const router = useRouter()
@@ -216,9 +223,12 @@ const removeMetric = (i: number) => form.value.metrics.splice(i, 1)
             <label class="admin-label" for="icon">图标</label>
             <div class="flex items-center gap-2">
               <Icon :icon="form.icon" class="w-6 h-6 text-brand-deep shrink-0" />
-              <input id="icon" v-model="form.icon" class="admin-input" :disabled="readonly" />
+              <select id="icon" v-model="form.icon" class="admin-input" :disabled="readonly">
+                <option v-if="form.icon && !BUNDLED_ICONS.includes(form.icon)" :value="form.icon">{{ form.icon }}（官网未打包）</option>
+                <option v-for="name in BUNDLED_ICONS" :key="name" :value="name">{{ name.slice(7) }}</option>
+              </select>
             </div>
-            <p class="admin-hint">Lucide 图标名，如 lucide:building、lucide:factory。</p>
+            <p class="admin-hint">只能选官网已打包的图标；需要新图标请联系开发加入。</p>
           </div>
           <div>
             <span class="admin-label">案例图片</span>

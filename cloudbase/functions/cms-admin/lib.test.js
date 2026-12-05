@@ -2,41 +2,10 @@
 
 const { describe, it, beforeEach } = require('node:test')
 const assert = require('node:assert/strict')
-const { createHandler, extractEmail, validateArticle, validateCase, COLLECTIONS } = require('./lib')
+const { createHandler, validateArticle, validateCase, COLLECTIONS } = require('./lib')
+const { extractEmail } = require('./cloudbase')
 
-function memoryStore(seed = {}) {
-  const data = {}
-  let n = 0
-  for (const [coll, rows] of Object.entries(seed)) data[coll] = rows.map((r) => ({ ...r }))
-  const rows = (coll) => (data[coll] ||= [])
-  const matches = (doc, where) => Object.entries(where).every(([k, v]) => doc[k] === v)
-  return {
-    data,
-    async list(coll) {
-      return rows(coll).map((r) => ({ ...r }))
-    },
-    async get(coll, id) {
-      const r = rows(coll).find((d) => d._id === id)
-      return r ? { ...r } : null
-    },
-    async find(coll, where) {
-      const r = rows(coll).find((d) => matches(d, where))
-      return r ? { ...r } : null
-    },
-    async add(coll, doc) {
-      const _id = `id${++n}`
-      rows(coll).push({ ...doc, _id })
-      return _id
-    },
-    async update(coll, id, patch) {
-      const r = rows(coll).find((d) => d._id === id)
-      Object.assign(r, patch)
-    },
-    async remove(coll, id) {
-      data[coll] = rows(coll).filter((d) => d._id !== id)
-    },
-  }
-}
+const { memoryStore } = require('../test-store')
 
 const ADMINS = [
   { _id: 'a1', email: 'boss@example.com', role: 'admin', uid: '' },

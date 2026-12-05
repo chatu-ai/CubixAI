@@ -13,6 +13,9 @@ const showNav = computed(() => session.signedIn && session.role && !route.meta.p
 const nav = computed(() => [
   { to: '/articles', label: 'AI 洞察文章', match: 'article' },
   { to: '/cases', label: '客户案例', match: 'case' },
+  { to: '/materials', label: '资料中心', match: 'material' },
+  { to: '/visitors', label: '访客审核', match: 'visitors' },
+  { to: '/downloads', label: '下载申请', match: 'downloads' },
   { to: '/publish', label: '发布网站', match: 'publish' },
   ...(isAdmin.value ? [{ to: '/people', label: '后台人员', match: 'people' }] : []),
 ])
@@ -31,7 +34,7 @@ async function logout() {
 <template>
   <div class="min-h-screen bg-surface-base text-ink-primary">
     <header v-if="showNav" class="sticky top-0 z-20 bg-white border-b border-line">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-4">
         <span class="font-semibold whitespace-nowrap">软积木网站后台</span>
         <nav class="flex gap-1 overflow-x-auto">
           <RouterLink
@@ -52,7 +55,7 @@ async function logout() {
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
       <RouterView />
     </main>
 

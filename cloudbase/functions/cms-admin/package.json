@@ -2,9 +2,10 @@
   "name": "cms-admin",
   "private": true,
   "version": "1.0.0",
-  "description": "CubixAI 网站后台云函数：文章、案例、后台人员的读写和发布",
+  "description": "CubixAI 网站后台云函数：文章、案例、资料、访客与后台人员的读写和发布",
   "main": "index.js",
   "dependencies": {
-    "@cloudbase/node-sdk": "^3.18.8"
+    "@cloudbase/node-sdk": "^3.18.8",
+    "nodemailer": "^7.0.0"
   }
 }

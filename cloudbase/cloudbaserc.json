@@ -9,11 +9,27 @@
       "runtime": "Nodejs18.15",
       "memorySize": 256,
       "installDependency": true,
+      "ignore": ["*.test.js"],
       "envVariables": {
         "GITHUB_REPO": "chatu-ai/CubixAI",
         "GITHUB_WORKFLOW": "ci.yml",
         "GITHUB_REF": "main"
       }
+    },
+    {
+      "name": "cms-portal",
+      "timeout": 60,
+      "runtime": "Nodejs18.15",
+      "memorySize": 1024,
+      "installDependency": true,
+      "ignore": ["*.test.js"],
+      "triggers": [
+        {
+          "name": "cleanup",
+          "type": "timer",
+          "config": "0 30 3 * * * *"
+        }
+      ]
     }
   ]
 }

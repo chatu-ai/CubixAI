@@ -86,3 +86,93 @@ export function formatTime(iso?: string): string {
   const p = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
 }
+
+export type Visibility = 'public' | 'login' | 'approved'
+export const VISIBILITY_LABEL: Record<Visibility, string> = { public: '公开', login: '登录可看', approved: '审核后可看' }
+export const VISIBILITY_HINT: Record<Visibility, string> = {
+  public: '任何人都能看，不用登录',
+  login: '邮箱登录并登记公司、电话后可看',
+  approved: '登记后经审核通过才能看',
+}
+
+export interface Folder {
+  _id?: string
+  name: string
+  description: string
+  visibility: Visibility
+  order: number
+  count?: number
+}
+
+export interface Material {
+  _id?: string
+  folderId: string
+  title: string
+  description: string
+  cover: string
+  allowDownload: boolean
+  status: 'published' | 'hidden'
+  order: number
+  fileName?: string
+  size?: number
+  pages?: number
+  updatedAt?: string
+  updatedBy?: string
+}
+
+export type VisitorStatus = 'pending' | 'approved' | 'rejected' | 'disabled'
+export const VISITOR_STATUS_LABEL: Record<VisitorStatus, string> = { pending: '待审核', approved: '已通过', rejected: '未通过', disabled: '已停用' }
+
+export interface Visitor {
+  _id: string
+  email: string
+  company: string
+  name: string
+  title?: string
+  phone: string
+  status: VisitorStatus
+  folderIds: string[]
+  expiresAt: string
+  note?: string
+  createdAt: string
+  reviewedBy?: string
+  reviewedAt?: string
+}
+
+export interface DownloadRecord {
+  _id: string
+  email: string
+  company: string
+  name: string
+  materialId: string
+  materialTitle: string
+  reason: string
+  status: 'pending' | 'approved' | 'rejected'
+  expiresAt: string
+  downloads: number
+  createdAt: string
+  reviewedBy?: string
+  note?: string
+}
+
+export interface AccessRecord {
+  _id: string
+  at: string
+  action: 'view' | 'download'
+  email: string
+  company: string
+  materialTitle: string
+}
+
+export function formatSize(bytes?: number): string {
+  if (!bytes) return ''
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
+/** 今天往后 n 天的日期（YYYY-MM-DD，本地时间） */
+export function daysFromToday(n: number): string {
+  const d = new Date(Date.now() + n * 86400000)
+  const p = (x: number) => String(x).padStart(2, '0')
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}

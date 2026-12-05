@@ -24,6 +24,8 @@ describe('staticPages', () => {
             ? cmsArticles.map((a) => r.path.replace(':slug', a.slug))
             : [r.path],
       )
+      // 其他带参数的地址（如资料查看页）按权限动态加载，不生成文件
+      .filter((p) => !p.includes(':'))
     expect(pages.map((p) => p.path).sort()).toEqual([...new Set(routePaths)].sort())
     for (const path of ['/', '/products/chatu', '/en', '/ja/solutions', '/ko/cases', '/en/contact', '/ja/contact', '/ko/contact']) {
       expect(byPath.has(path), path).toBe(true)
