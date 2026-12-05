@@ -1,4 +1,5 @@
 import { getImageUrl } from '../utils/image'
+import { cmsCases, type CmsCase } from './cms'
 
 export interface Metric {
   label: string
@@ -37,7 +38,8 @@ export const categories: Category[] = [
   { id: 'other', label: '其他' },
 ]
 
-export const cases: CaseItem[] = [
+/** 网站内置的案例（后台还没有案例时使用，也是导入后台的初始数据） */
+export const builtinCases: CaseItem[] = [
   {
     id: 'c5',
     title: '大型央企办公智能化升级',
@@ -400,3 +402,29 @@ export const cases: CaseItem[] = [
     ],
   },
 ]
+
+/** 后台案例转成网站使用的格式：图片可以是上传后的 https 地址，或网站内置图片路径 */
+export function fromCmsCase(c: CmsCase): CaseItem {
+  const image = c.image ? (/^https:\/\//.test(c.image) ? c.image : getImageUrl(c.image)) : undefined
+  return {
+    id: c.caseId,
+    title: c.title,
+    client: c.client,
+    subtitle: c.subtitle || undefined,
+    location: c.location || undefined,
+    tag: c.tag,
+    category: c.category,
+    icon: c.icon,
+    image: image || undefined,
+    background: c.background || undefined,
+    pain: c.pain ?? [],
+    solution: c.solution ?? [],
+    solved: c.solved?.length ? c.solved : undefined,
+    effect: c.effect || undefined,
+    result: c.result || undefined,
+    metrics: c.metrics ?? [],
+  }
+}
+
+/** 网站显示的案例：后台有案例时用后台的（已按后台排序、只含「展示」的），否则用内置案例 */
+export const cases: CaseItem[] = cmsCases ? cmsCases.map(fromCmsCase) : builtinCases

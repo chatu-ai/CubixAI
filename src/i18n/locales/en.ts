@@ -53,6 +53,7 @@ export default {
     aiInsight: 'AI Insight',
     aboutUs: 'About Us',
     paidInsights: 'Paid Insights',
+    resources: 'Resources',
     language: 'Language',
     chatuName: 'ChatU',
     chatuDesc: 'Enterprise AI Operating System',

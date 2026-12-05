@@ -1,5 +1,20 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import { Icon } from '@iconify/vue'
+import { useLocalePath } from '../composables/useLocalePath'
+import { ARTICLE_CATEGORY_LABEL, cmsArticles, type ArticleCategory } from '../data/cms'
+
+const lp = useLocalePath()
+
+// 后台发布的文章（构建时拉取，见 src/data/cms.ts）
+const filter = ref<ArticleCategory | 'all'>('all')
+const filters = computed(() => {
+  const present = new Set(cmsArticles.map((a) => a.category))
+  return (Object.keys(ARTICLE_CATEGORY_LABEL) as ArticleCategory[]).filter((c) => present.has(c))
+})
+const articles = computed(() =>
+  filter.value === 'all' ? cmsArticles : cmsArticles.filter((a) => a.category === filter.value),
+)
 </script>
 
 <template>
@@ -19,6 +34,42 @@ import { Icon } from '@iconify/vue'
         <p class="mt-3 text-lg text-ink-secondary">
           行业前沿、公司动态、产品进化
         </p>
+      </div>
+    </section>
+
+    <!-- 文章列表（后台发布） -->
+    <section v-if="cmsArticles.length" class="relative pb-12 md:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div v-if="filters.length > 1" class="flex flex-wrap gap-2 mb-6">
+          <button
+            v-for="f in ['all', ...filters] as const"
+            :key="f"
+            type="button"
+            class="px-4 py-1.5 rounded-full text-sm border transition-colors"
+            :class="filter === f ? 'bg-brand-deep text-white border-brand-deep' : 'bg-white text-ink-secondary border-line hover:border-brand'"
+            @click="filter = f"
+          >
+            {{ f === 'all' ? '全部' : ARTICLE_CATEGORY_LABEL[f] }}
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <RouterLink
+            v-for="a in articles"
+            :key="a.slug"
+            :to="lp(`/ai-insight/${a.slug}`)"
+            class="group flex flex-col rounded-2xl bg-white border border-line shadow-sm overflow-hidden hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300"
+          >
+            <div v-if="a.cover" class="aspect-[16/9] bg-surface-muted overflow-hidden">
+              <img :src="a.cover" :alt="a.title" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+            </div>
+            <div class="flex flex-col flex-1 p-6">
+              <p class="text-xs font-medium text-brand-deep">{{ ARTICLE_CATEGORY_LABEL[a.category] }}</p>
+              <h2 class="mt-2 text-lg font-semibold text-ink-primary leading-snug line-clamp-2 group-hover:text-brand-deep">{{ a.title }}</h2>
+              <p v-if="a.summary" class="mt-2 text-sm text-ink-secondary leading-relaxed line-clamp-2">{{ a.summary }}</p>
+              <p class="mt-auto pt-4 text-xs text-ink-tertiary">{{ a.publishedAt }}</p>
+            </div>
+          </RouterLink>
+        </div>
       </div>
     </section>
 

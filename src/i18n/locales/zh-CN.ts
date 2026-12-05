@@ -60,6 +60,7 @@ export default {
     aiInsight: 'AI洞察',
     aboutUs: '关于我们',
     paidInsights: '有偿资讯',
+    resources: '资料中心',
     language: '语言',
     chatuName: 'ChatU（才兔）',
     chatuDesc: '企业 AI 操作系统',

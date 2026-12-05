@@ -53,6 +53,7 @@ export default {
     aiInsight: 'AIインサイト',
     aboutUs: '会社概要',
     paidInsights: '有料インサイト',
+    resources: '資料センター',
     language: '言語',
     chatuName: 'ChatU',
     chatuDesc: '企業AIオペレーティングシステム',

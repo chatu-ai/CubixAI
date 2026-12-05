@@ -2,6 +2,7 @@
 export default {
   content: [
     './index.html',
+    './cms-site/**/*.html',
     './src/**/*.{vue,js,ts,jsx,tsx}',
   ],
   theme: {

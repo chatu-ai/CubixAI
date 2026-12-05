@@ -1,0 +1,75 @@
+name: Deploy Resource Center
+
+# 资料中心与网站后台（server/ + cms-site/）部署到自建服务器。
+# 服务器初始化和需要配置的 Secrets 见 server/README.md：
+#   CMS_SSH_HOST         服务器地址
+#   CMS_SSH_KEY          部署用的 SSH 私钥（公钥在服务器初始化时传给 setup.sh）
+#   CMS_SSH_KNOWN_HOSTS  服务器的主机公钥（ssh-keyscan 的输出），防止连到冒充的服务器
+#   CMS_SSH_PORT         SSH 端口，默认 22（可不配）
+# 没配 CMS_SSH_HOST 时只构建、不部署。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cms
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: node --test server/test/*.test.js
+
+      - run: npm run build:cms
+
+      - run: npm run cms:export-seed
+
+      # 打包：服务代码 + 前端网页 + 内置案例 + 生产依赖（纯 JavaScript，不需要在服务器上安装）
+      - name: Assemble bundle
+        run: |
+          mkdir -p bundle
+          cp -r server/index.js server/package.json server/package-lock.json server/src server/seed server/deploy bundle/
+          cp -r dist-cms bundle/public
+          (cd bundle && npm ci --omit=dev --no-audit --no-fund)
+          echo "${GITHUB_SHA}" > bundle/VERSION
+
+      - name: Deploy over SSH
+        env:
+          HOST: ${{ secrets.CMS_SSH_HOST }}
+          PORT: ${{ secrets.CMS_SSH_PORT }}
+          KEY: ${{ secrets.CMS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.CMS_SSH_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$HOST" ]; then
+            echo "::notice::未配置 CMS_SSH_HOST，跳过部署"
+            exit 0
+          fi
+          if [ -z "$KNOWN_HOSTS" ]; then
+            echo "::error::请配置 CMS_SSH_KNOWN_HOSTS（在自己电脑上运行 ssh-keyscan -p <端口> <服务器地址>，核对后填入）"
+            exit 1
+          fi
+          PORT="${PORT:-22}"
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          SSH="ssh -i $HOME/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          RELEASE="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          rsync -az --delete -e "$SSH" bundle/ "cubixai@$HOST:/opt/cubixai-cms/releases/$RELEASE/"
+          $SSH "cubixai@$HOST" "bash /opt/cubixai-cms/releases/$RELEASE/deploy/activate.sh $RELEASE"

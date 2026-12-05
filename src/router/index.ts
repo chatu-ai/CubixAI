@@ -193,6 +193,25 @@ const routes: RouteRecordRaw[] = [
     },
   },
   {
+    path: '/ai-insight/:slug',
+    name: 'AIInsightArticle',
+    component: () => import('../views/ArticleView.vue'),
+    meta: {
+      // 文章页打开后会换成文章自己的标题和描述（ArticleView.vue），构建生成网页文件时也按文章写入（src/seo/staticPages.ts）
+      title: 'AI 洞察 | 软积木 CubixAI 前沿观点',
+      titles: {
+        en: 'AI Insight | CubixAI',
+        ja: 'AIインサイト | CubixAI',
+        ko: 'AI 인사이트 | CubixAI',
+      },
+      description: '软积木 AI 洞察栏目，分享大模型、AI Agent、企业智能化转型的前沿观点、实战案例与行业趋势分析。',
+      schema: {
+        '@type': 'Article',
+        publisher: { '@type': 'Organization', name: '软积木（北京）科技有限公司' },
+      },
+    },
+  },
+  {
     path: '/paid-insights',
     name: 'PaidInsights',
     component: () => import('../views/PaidInsightsView.vue'),
